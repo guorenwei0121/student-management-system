@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.qianfeng.openapi.web.master.mapper.ClassInfoMapper">
+
+    <resultMap id="classInfoMap" type="ClassInfo">
+        <id property="id" column="id"/>
+        <result property="className" column="class_name"/>
+    </resultMap>
+
+    <select id="getClassInfoList" parameterType="ClassInfo" resultMap="classInfoMap">
+        SELECT
+        id,
+        class_name
+        FROM class_info
+        <where>
+            <if test="id!=null and id!=''">and id=#{id}</if>
+            <if test="className!=null and className!=''">and class_name LIKE CONCAT('%', #{className}, '%')</if>
+        </where>
+    </select>
+
+    <insert id="addClassInfo" parameterType="ClassInfo">
+        INSERT INTO class_info (class_name) VALUES (#{className})
+    </insert>
+
+    <delete id="deleteClassInfo" parameterType="int">
+        DELETE FROM class_info
+        WHERE id = #{id}
+    </delete>
+
+    <update id="updateClassInfo" parameterType="ClassInfo">
+        update class_info
+        <set>
+            <if test="className!=null and className!=''">class_name=#{className}</if>
+        </set>
+        where id=#{id}
+    </update>
+
+</mapper>

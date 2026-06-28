@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.qianfeng.openapi.web.master.mapper.StudentInfoMapper">
+
+    <resultMap id="studentInfoMap" type="StudentInfo">
+        <id property="id" column="id"/>
+        <result property="stuId" column="stu_id"/>
+        <result property="stuName" column="stu_name"/>
+        <result property="stuSex" column="stu_sex"/>
+        <result property="stuPhone" column="stu_phone"/>
+        <result property="stuAddress" column="stu_address"/>
+        <result property="classId" column="class_id"/>
+        <result property="className" column="className"/>
+    </resultMap>
+
+    <select id="getStudentInfoList" parameterType="StudentInfo" resultMap="studentInfoMap">
+        SELECT
+        stu_info.id,
+        stu_id,
+        stu_name,
+               stu_sex,
+               stu_phone,
+               stu_address,
+        class_name as className
+        FROM stu_info
+         left join class_info on class_info.id = stu_info.class_id
+        <where>
+            <if test="stuId!=null and stuId!=''">and stu_id like #{stuId} </if>
+            <if test="stuName!=null and stuName!=''">and stu_name like CONCAT('%', #{stuName}, '%') </if>
+            <if test="stuPhone!=null and stuPhone!=''">and stu_phone like #{stuPhone} </if>
+            <if test="stuAddress!=null and stuAddress!=''">and stu_address like #{stuAddress} </if>
+        </where>
+        ORDER BY stu_info.stu_id
+    </select>
+
+    <insert id="addStudentInfo" parameterType="StudentInfo">
+        INSERT INTO stu_info (stu_id, stu_name, stu_sex, stu_phone, stu_address, class_id) VALUES (#{stuId}, #{stuName}, #{stuSex}, #{stuPhone}, #{stuAddress}, #{classId})
+    </insert>
+
+    <delete id="deleteStudentInfo" parameterType="int">
+        DELETE FROM stu_info
+        WHERE id = #{id}
+    </delete>
+
+    <update id="updateStudentInfo" parameterType="StudentInfo">
+        update stu_info
+        <set>
+            <if test="stuId!=null and stuId!=''">stu_id=#{stuId},</if>
+            <if test="stuName!=null and stuName!=''">stu_name=#{stuName},</if>
+            <if test="stuSex!=null">stu_sex=#{stuSex},</if>
+            <if test="stuPhone!=null and stuPhone!=''">stu_phone=#{stuPhone},</if>
+            <if test="stuAddress!=null and stuAddress!=''">stu_address=#{stuAddress},</if>
+            <if test="classId!=null">and class_id=#{classId}</if>
+        </set>
+        where id=#{id}
+    </update>
+
+</mapper>
